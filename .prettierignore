@@ -3,3 +3,4 @@ dist/
 .wireit/
 .idea/
 package-lock.json
+.opencode/
