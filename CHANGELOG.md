@@ -10,6 +10,21 @@ Releases are cut from `package.json`: the version in that file names the section
 
 ## [Unreleased]
 
+## [0.11.7] - 2026-11-29
+
+### Changed
+
+- The stream reader, the write queue and the reach probe read clearer without changing what they
+  do: the body pump is its own function, the write label no longer nests a ternary, and the two
+  secondary ports are probed at the same time. Nothing a reader sees moves.
+- The Sonar gate is green again. It had turned red on the first analysis of the 0.9.35 to 0.11.6
+  burst, which no scan had covered: the sixteen findings were all in that never-scanned code.
+
+### Fixed
+
+- `npm run validate` no longer fails on `.opencode/`, the local agent state an editor writes into
+  a checkout. Git already ignored it, Prettier read it.
+
 ## [0.11.6] - 2026-11-21
 
 ### Fixed
@@ -967,7 +982,8 @@ Releases are cut from `package.json`: the version in that file names the section
   sample table, JSON and CSV export.
 - English and French labels, picked from the browser, with an English fallback.
 
-[Unreleased]: https://github.com/openhoat/wiim-hub/compare/v0.11.6...HEAD
+[Unreleased]: https://github.com/openhoat/wiim-hub/compare/v0.11.7...HEAD
+[0.11.7]: https://github.com/openhoat/wiim-hub/compare/v0.11.6...v0.11.7
 [0.11.6]: https://github.com/openhoat/wiim-hub/compare/v0.11.5...v0.11.6
 [0.11.5]: https://github.com/openhoat/wiim-hub/compare/v0.11.4...v0.11.5
 [0.11.4]: https://github.com/openhoat/wiim-hub/compare/v0.11.3...v0.11.4
