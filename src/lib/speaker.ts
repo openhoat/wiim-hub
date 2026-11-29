@@ -32,7 +32,7 @@ export const speakerVolume = 0.4
 
 const ascii = (view: DataView, offset: number, text: string): void => {
   for (let index = 0; index < text.length; index += 1) {
-    view.setUint8(offset + index, text.charCodeAt(index))
+    view.setUint8(offset + index, text.codePointAt(index) ?? 0)
   }
 }
 

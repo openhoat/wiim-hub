@@ -83,7 +83,9 @@ export const createStreamRegistry = (): StreamRegistry => {
       }
     },
     close: () => {
-      for (const writer of [...writers.keys()]) drop(writer)
+      // Dropping removes the entry from the map: Map iteration tolerates the
+      // deletion of the entry it is on, so no copy is needed.
+      for (const writer of writers.keys()) drop(writer)
     },
   }
 }

@@ -2,7 +2,7 @@ import { describe, expect, test } from 'vitest'
 import { quietTrack, speakerPlays, speakerVolume } from './speaker'
 
 const text = (bytes: Uint8Array, offset: number, length: number): string =>
-  String.fromCharCode(...bytes.slice(offset, offset + length))
+  String.fromCodePoint(...bytes.slice(offset, offset + length))
 
 const view = (bytes: Uint8Array): DataView =>
   new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength)

@@ -40,7 +40,10 @@ export const InvisibleSpeaker = ({ playing }: Readonly<{ playing: boolean }>) =>
   }, [playing])
 
   return (
-    // biome-ignore lint/a11y/useMediaCaption: an inaudible tone has nothing to caption
-    <audio ref={element} src={src} loop preload="auto" data-testid="invisible-speaker" />
+    <audio ref={element} src={src} loop preload="auto" data-testid="invisible-speaker">
+      {/* The tone is inaudible and speaks no word: the track exists so the media
+          element answers the accessibility check, and carries no label. */}
+      <track kind="captions" />
+    </audio>
   )
 }

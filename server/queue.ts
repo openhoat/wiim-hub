@@ -29,9 +29,11 @@ export const createWriteQueue = (send: Send): WriteQueue => {
     draining.add(key)
     try {
       const queue = queues.get(key) ?? []
+      // One write at a time is the point of the queue: the device interleaves
+      // two commands in flight, so this loop must not await in parallel.
       while (queue.length > 0) {
         const job = queue.shift() as Job
-        const body = await send(key, job.write)
+        const body = await send(key, job.write) // NOSONAR
         const outcome = {
           ...outcomeFor(job.write, body),
           command: writeLabel(job.write),

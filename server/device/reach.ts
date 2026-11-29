@@ -26,18 +26,16 @@ const accepts = (ip: string, port: number): Promise<boolean> =>
   })
 
 // Every port is tried, not only the first that accepts: the list is what the
-// finding shows, and a reader checking the claim sees the same addresses. A
-// refusal is immediate on the LAN; a filtered address costs the timeout per
-// port, on the slow cadence only.
+// finding shows, and a reader checking the claim sees the same addresses. The
+// probes run at the same time: a refusal is immediate on the LAN, and a
+// filtered address costs one timeout rather than one per port, on the slow
+// cadence only.
 export const alivePorts = async (
   ip: string,
   ports: readonly number[] = reachPorts
 ): Promise<number[]> => {
-  const open: number[] = []
-  for (const port of ports) {
-    if (await accepts(ip, port)) open.push(port)
-  }
-  return open
+  const answers = await Promise.all(ports.map(port => accepts(ip, port)))
+  return ports.filter((_port, index) => answers[index] === true)
 }
 
 // What a probe answered, kept on the device state: the page reads this, never

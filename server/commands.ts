@@ -406,8 +406,10 @@ export const commandOutcome = (body: string | null): { ok: boolean; unsupported:
 
 // What the answer calls the write: the command the device received, or the UPnP
 // action, so a reader of `/api/command` can tell the two wires apart.
-export const writeLabel = (write: DeviceWrite): string =>
-  write.kind === 'upnp-mute' ? `upnp:SetMute:${write.muted ? 1 : 0}` : write.command
+export const writeLabel = (write: DeviceWrite): string => {
+  if (write.kind !== 'upnp-mute') return write.command
+  return `upnp:SetMute:${write.muted ? 1 : 0}`
+}
 
 // A UPnP answer is a SOAP envelope, not a LinkPlay token: a fault carries an
 // `<errorCode>`, and there is no `unknown command` for a service the speaker

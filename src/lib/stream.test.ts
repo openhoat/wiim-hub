@@ -117,7 +117,7 @@ describe('readStateStream', () => {
   test('reads the frames it is served and ends with the body', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => responseOf([frame(fleet(1)), frame(fleet(2))]))
+      vi.fn(() => responseOf([frame(fleet(1)), frame(fleet(2))]))
     )
     await expect(read({})).resolves.toEqual({ states: [1, 2], outcome: 'closed' })
     vi.unstubAllGlobals()
@@ -127,14 +127,14 @@ describe('readStateStream', () => {
     const body = frame(fleet(1))
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => responseOf([body.slice(0, 12), body.slice(12, 25), body.slice(25)]))
+      vi.fn(() => responseOf([body.slice(0, 12), body.slice(12, 25), body.slice(25)]))
     )
     await expect(read({})).resolves.toEqual({ states: [1], outcome: 'closed' })
     vi.unstubAllGlobals()
   })
 
   test('asks for the stream of the hub, without caching it', async () => {
-    const fake = vi.fn(async () => responseOf([]))
+    const fake = vi.fn(() => responseOf([]))
     vi.stubGlobal('fetch', fake)
     await read({})
     expect(fake).toHaveBeenCalledWith(streamPath, expect.objectContaining({ cache: 'no-store' }))
@@ -144,7 +144,7 @@ describe('readStateStream', () => {
   test('gives up on a route that is not there', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => new Response('not found', { status: 404 }))
+      vi.fn(() => new Response('not found', { status: 404 }))
     )
     await expect(read({})).resolves.toEqual({ states: [], outcome: 'unsupported' })
     vi.unstubAllGlobals()
@@ -154,7 +154,7 @@ describe('readStateStream', () => {
     const seen: (AbortSignal | null | undefined)[] = []
     vi.stubGlobal(
       'fetch',
-      vi.fn(async (_path: string, init?: RequestInit) => {
+      vi.fn((_path: string, init?: RequestInit) => {
         seen.push(init?.signal)
         return new Response(
           new ReadableStream<Uint8Array>({
@@ -177,7 +177,7 @@ describe('readStateStream', () => {
   test('renews a stream that broke after delivering a fleet', async () => {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => {
+      vi.fn(() => {
         const encoder = new TextEncoder()
         return new Response(
           new ReadableStream<Uint8Array>({
@@ -200,7 +200,7 @@ describe('readStateStream', () => {
     const control = new AbortController()
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () => {
+      vi.fn(() => {
         const encoder = new TextEncoder()
         return new Response(
           new ReadableStream<Uint8Array>({

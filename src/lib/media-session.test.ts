@@ -79,7 +79,7 @@ const recorder = () => {
       written.metadata.push(metadata)
     },
     get playbackState() {
-      return written.playback[written.playback.length - 1] ?? 'none'
+      return written.playback.at(-1) ?? 'none'
     },
     set playbackState(value: MediaPlaybackState) {
       written.playback.push(value)

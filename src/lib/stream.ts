@@ -90,6 +90,28 @@ export const streamPath = '/api/events'
 // one answers at the first tick, and a buffering proxy answers nothing at all.
 export const firstEventMs = 5000
 
+// The body is read chunk by chunk, and a chunk may split anywhere: the frame
+// parser holds the remainder, and only whole frames carrying a fleet reach the
+// caller.
+const pump = async (
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  onState: (state: HubState) => void,
+  onFirst: () => void
+): Promise<void> => {
+  const decoder = new TextDecoder()
+  const parser = createFrameParser()
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) return
+    for (const frame of parser.push(decoder.decode(value, { stream: true }))) {
+      const state = stateFromFrame(frame)
+      if (state === null) continue
+      onFirst()
+      onState(state)
+    }
+  }
+}
+
 export const readStateStream = async (options: {
   signal: AbortSignal
   onState: (state: HubState) => void
@@ -109,6 +131,13 @@ export const readStateStream = async (options: {
     control.abort()
   }, timeoutMs)
   let reader: ReadableStreamDefaultReader<Uint8Array> | null = null
+  // The first fleet is what makes the stream live: the timeout guards the
+  // silence before it, not the idle time between two ticks.
+  const first = (): void => {
+    if (live) return
+    live = true
+    clearTimeout(timer)
+  }
   try {
     const response = await fetch(path, {
       cache: 'no-store',
@@ -117,21 +146,7 @@ export const readStateStream = async (options: {
     })
     if (!response.ok || response.body === null) return 'unsupported'
     reader = response.body.getReader()
-    const decoder = new TextDecoder()
-    const parser = createFrameParser()
-    for (;;) {
-      const { done, value } = await reader.read()
-      if (done) break
-      for (const frame of parser.push(decoder.decode(value, { stream: true }))) {
-        const state = stateFromFrame(frame)
-        if (state === null) continue
-        if (!live) {
-          live = true
-          clearTimeout(timer)
-        }
-        onState(state)
-      }
-    }
+    await pump(reader, onState, first)
     return 'closed'
   } catch {
     // A stream that broke after it delivered a fleet is a connection to renew;
