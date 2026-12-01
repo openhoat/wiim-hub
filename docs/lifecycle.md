@@ -173,22 +173,29 @@ was a decision, and most turns were too small to deserve one.
 
 ## Deliverable to evidence
 
-| Deliverable                     | Where it lives                                          | State                                         |
-| ------------------------------- | ------------------------------------------------------- | --------------------------------------------- |
-| Problem statement               | phrased in this page only                               | absent as a project artefact                  |
-| Users and segments              | `docs/feature-research.md`, the README                  | partial: protocol evidence, no user research  |
-| Opportunity list                | `KANBAN.md`                                             | exists, backlog empty at the time of writing  |
-| Product definition              | `README.md`, `docs/features.md`, the research note      | exists, spread over three documents           |
-| Decision records                | `docs/adr/`, five records                               | exists                                        |
-| Success metrics with thresholds | nowhere                                                 | absent                                        |
-| Business case                   | nowhere                                                 | absent                                        |
-| Architecture                    | `docs/how-it-works.md`, the ADRs                        | partial: narrative and decisions, no C4 model |
-| Test strategy                   | `docs/guide/development.md`, ADR 0002, the suite itself | exists                                        |
-| CI and deployment pipeline      | `.github/workflows/`, the stack                         | exists                                        |
-| Runbook                         | the guide pages, the stack definition                   | partial: no incident procedure                |
-| Service levels and monitoring   | `/health`, the alerts                                   | partial: no SLO, no dashboard                 |
-| Release plan                    | `CHANGELOG.md`, the tags, the release workflow          | exists                                        |
-| Retirement plan                 | nowhere                                                 | absent                                        |
+| Deliverable                     | Where it lives                                          | State                                                    |
+| ------------------------------- | ------------------------------------------------------- | -------------------------------------------------------- |
+| Problem statement               | `docs/product.md`                                       | exists, written on 1 December 2026                       |
+| Users and segments              | `docs/product.md`, `docs/feature-research.md`           | partial: protocol evidence, no user research             |
+| Opportunity list                | `KANBAN.md`                                             | exists                                                   |
+| Product definition              | `docs/product.md`, `README.md`, `docs/features.md`      | exists                                                   |
+| Decision records                | `docs/adr/`, five records                               | exists                                                   |
+| Success metrics with thresholds | `docs/product.md`                                       | exists, chosen on 1 December, none instrumented yet      |
+| Business case                   | `docs/product.md`                                       | exists, in hours, one measured sample                    |
+| Architecture                    | `docs/how-it-works.md`, the ADRs                        | partial: narrative and decisions, no C4 model            |
+| Test strategy                   | `docs/guide/development.md`, ADR 0002, the suite itself | exists                                                   |
+| CI and deployment pipeline      | `.github/workflows/`, the stack                         | exists                                                   |
+| Runbook                         | `docs/runbook.md`                                       | exists                                                   |
+| Service levels and monitoring   | `docs/runbook.md`, `/health`, the alerts                | exists, the control round trip is not instrumented       |
+| Release plan                    | `CHANGELOG.md`, the tags, the release workflow          | exists                                                   |
+| Retirement plan                 | `docs/product.md`: triggers only                        | partial: the plan is the first deliverable of the review |
+
+Four rows moved on 1 December 2026, after the reconstruction: the problem statement, the success
+metrics, the business case and the runbook were the gaps this page named, and they were filled as
+artefacts rather than described as intentions. The metrics carry a threshold and a date; none is
+instrumented, which is the state the definition records rather than hides. What remains open is
+structural: the value review is written but not held, and the retirement plan waits for the review
+that would trigger it.
 
 ## What the reconstruction shows
 
@@ -197,7 +204,8 @@ the project, a research note with evidence tiers, and Definition produced its tw
 the day the repository was published. Construction then carried an unusual density: 60 documented
 releases in three weeks, each one gated by the same `validate` run.
 
-The thin spots are the ones a single-user product can afford: no written gates, no success metrics,
-no business case, no value review, no retirement plan. They are also the first things a second user
-or a second maintainer would need, because none of them can be inferred from the code the way the
-architecture can.
+The thin spots were the ones a single-user product can afford: no success metrics, no business case,
+no value review, no incident procedure. The first two are now written, with their thresholds and
+their cost, and the runbook covers the failures the fleet has actually met. What stays open is what
+no document can close on its own: the value review is held or it is not, and the gates of this
+project were passed in practice long before they were written down.

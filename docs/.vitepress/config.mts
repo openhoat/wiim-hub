@@ -45,12 +45,14 @@ export default withMermaid(
             { text: 'MCP', link: '/guide/mcp' },
             { text: 'Demo mode', link: '/guide/demo' },
             { text: 'Development', link: '/guide/development' },
+            { text: 'Runbook', link: '/runbook' },
           ],
         },
         {
           text: 'Under the hood',
           items: [
             { text: 'How it works', link: '/how-it-works' },
+            { text: 'Product', link: '/product' },
             { text: 'Lifecycle', link: '/lifecycle' },
           ],
         },
