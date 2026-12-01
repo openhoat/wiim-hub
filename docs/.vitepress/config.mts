@@ -49,7 +49,10 @@ export default withMermaid(
         },
         {
           text: 'Under the hood',
-          items: [{ text: 'How it works', link: '/how-it-works' }],
+          items: [
+            { text: 'How it works', link: '/how-it-works' },
+            { text: 'Lifecycle', link: '/lifecycle' },
+          ],
         },
         {
           text: 'Reference',
@@ -89,6 +92,14 @@ export default withMermaid(
       // The default palette is a light theme; the site carries both, so the
       // diagrams follow the page rather than imposing their own.
       theme: 'neutral',
+    },
+    vite: {
+      optimizeDeps: {
+        // mermaid's chunk imports fastdom with a default import; the plugin does
+        // not prebundle it, so Vite serves the CommonJS file raw in dev and the
+        // interop fails, which blanks every page of the dev server.
+        include: ['fastdom', 'fastdom/extensions/fastdom-promised.js'],
+      },
     },
     sitemap: { hostname: 'https://openhoat.github.io/wiim-hub/' },
   })
